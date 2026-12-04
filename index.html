@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BOMBAY SPECIAL VIP CHART</title>
+  <title>BOMBAY SPECIAL CHART</title>
   <style>
     * {
       box-sizing: border-box;
@@ -96,7 +96,7 @@
     .btn-green { background-color: #00a800; color: white; }
     .btn-blue { background-color: #cc0000; color: #fff; font-weight: bold; padding: 10px 20px; font-size: 15px; }
 
-    /* Chart Table Styling - Original Chart Theme Maintained */
+    /* Chart Table Styling */
     .chart-wrapper {
       width: 100%;
       max-width: 100%;
@@ -165,7 +165,7 @@
     .pana-left, .pana-right {
       display: flex;
       flex-direction: column;
-      font-size: 7.5px;
+      font-size: 8px;
       line-height: 1.0;
     }
     .jodi-center {
@@ -176,6 +176,12 @@
 
     .blk .pana-left, .blk .pana-right, .blk .jodi-center { color: #000000; }
     .red .pana-left, .red .pana-right, .red .jodi-center { color: #cc0000 !important; }
+
+    /* Special Styling for RED STAR */
+    .red-star {
+      color: #cc0000 !important;
+      font-weight: bold;
+    }
 
     .moving-lock {
       font-size: 15px;
@@ -493,7 +499,6 @@
           <div class="charge-price">₹ 2,499 /-</div>
         </div>
 
-        <!-- Scanner Image using local file name -->
         <div style="text-align: center; margin-top: 20px;">
           <div class="qr-box">
             <img src="paytm-png.jpeg" alt="Payment QR Code">
@@ -509,13 +514,18 @@
     </div>
   </div>
 
-  <!-- PAGE 4: Payment Info Form -->
+  <!-- PAGE 4: Payment Info Form (With UTR Number Field) -->
   <div id="page-payment-info" class="page">
     <div class="yellow-container">
       <div class="payment-info-container">
         <div class="payment-info-heading">Payment Info.</div>
 
         <form id="payment-info-form" onsubmit="submitPaymentInfo(event)">
+          <div class="form-group">
+            <label for="utrNumber">UTR Number (यूपीआई यूटीआर नंबर)*</label>
+            <input type="text" id="utrNumber" name="utrNumber" placeholder="12-digit UTR / Ref number" inputmode="numeric" pattern="[A-Za-z0-9]{6,22}" title="Valid UTR number daalein" required>
+          </div>
+
           <div class="form-group">
             <label>Upload Payment Screenshot*</label>
             <div class="file-upload-box">
@@ -594,9 +604,6 @@
   </footer>
 
   <script>
-    // ==========================================
-    // GOOGLE SHEET CONFIGURATION
-    // ==========================================
     const SHEET_ID = "1z7pEP9CAcp5xozZR_hPVzsEBEYrzQ8gbYusHpfWYBxQ";
     const SHEET_NAME = "Sheet1";
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
@@ -610,14 +617,30 @@
       return d1 === d2 || Math.abs(d1 - d2) === 5;
     }
 
-    // Format 3-digit Pana vertically
+    // Vertical 3 Pana Stars or Numbers with RED Star styling
     function formatVerticalPana(pana) {
       const clean = (pana || "").trim();
-      if (clean.includes("*")) return "*<br>*<br>*";
-      return clean.split("").join("<br>");
+      if (!clean) return "";
+      return clean.split("").map(char => {
+        if (char === "*") {
+          return `<span class="red-star">*</span>`;
+        }
+        return char;
+      }).join("<br>");
     }
 
-    // Parse CSV text cleanly handling quotes
+    // Horizontal 2 Center Jodi Stars or Numbers with RED Star styling
+    function formatJodi(jodi) {
+      const clean = (jodi || "").trim();
+      if (!clean) return "";
+      return clean.split("").map(char => {
+        if (char === "*") {
+          return `<span class="red-star">*</span>`;
+        }
+        return char;
+      }).join("");
+    }
+
     function parseCSV(text) {
       const rows = [];
       let currentRow = [];
@@ -653,7 +676,6 @@
       return rows;
     }
 
-    // Fetch and Render Sheet Data with Auto-Advancing Lock
     async function loadChartData() {
       const tbody = document.getElementById("chart-body");
       try {
@@ -685,7 +707,6 @@
           return;
         }
 
-        // Find last filled cell
         let lastFilledRow = -1;
         let lastFilledDay = -1;
 
@@ -704,7 +725,6 @@
           }
         }
 
-        // Calculate next cell for Lock
         let lockRow = -1;
         let lockDay = -1;
 
@@ -728,7 +748,6 @@
           });
         }
 
-        // Render Table HTML
         let html = "";
         for (let r = 0; r < validRows.length; r++) {
           const rowObj = validRows[r];
@@ -740,9 +759,8 @@
           for (let d = 0; d < 6; d++) {
             const cell = rowObj.days[d];
             const isAutoLockCell = (r === lockRow && d === lockDay);
-            const isExplicitStar = cell.jodi.includes("*") || cell.leftPana.includes("*") || cell.rightPana.includes("*");
 
-            if (isAutoLockCell || isExplicitStar) {
+            if (isAutoLockCell) {
               html += `
                 <td>
                   <span class="moving-lock" title="Remove Lock To Access Panel" onclick="navigateTo('page-remove-lock')">🔒</span>
@@ -756,7 +774,7 @@
                 <td>
                   <div class="cell-container ${colorClass}">
                     <div class="pana-left">${formatVerticalPana(cell.leftPana)}</div>
-                    <div class="jodi-center">${cell.jodi}</div>
+                    <div class="jodi-center">${formatJodi(cell.jodi)}</div>
                     <div class="pana-right">${formatVerticalPana(cell.rightPana)}</div>
                   </div>
                 </td>
@@ -780,7 +798,6 @@
       }
     }
 
-    // Display chosen file name in upload box
     function updateFileName(input) {
       const label = document.getElementById("file-chosen-label");
       if (input.files && input.files.length > 0) {
@@ -790,9 +807,6 @@
       }
     }
 
-    // ==========================================
-    // CUSTOM NAVIGATION & BROWSER HISTORY CONTROLLER
-    // ==========================================
     function showPage(pageId) {
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       document.getElementById(pageId).classList.add("active");
@@ -828,6 +842,9 @@
     let countdownInterval = null;
     function submitPaymentInfo(e) {
       e.preventDefault();
+      const utrValue = document.getElementById("utrNumber").value.trim();
+      if (!utrValue) return;
+
       navigateTo('page-timer');
 
       let totalSeconds = 120;
