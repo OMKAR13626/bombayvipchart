@@ -732,7 +732,10 @@
   <script>
     const SHEET_ID = "1z7pEP9CAcp5xozZR_hPVzsEBEYrzQ8gbYusHpfWYBxQ";
     const SHEET_NAME = "Sheet1";
-    const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
+
+    function getCsvUrl() {
+      return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}&_cb=${Date.now()}`;
+    }
 
     function isRedJodi(jodi) {
       const clean = jodi.trim();
@@ -802,10 +805,11 @@
     async function loadChartData() {
       const tbody = document.getElementById("chart-body");
       try {
-        const response = await fetch(CSV_URL);
+        const response = await fetch(getCsvUrl());
         if (!response.ok) throw new Error("Network response was not ok");
         const csvText = await response.text();
         const rows = parseCSV(csvText);
+        console.log("Parsed CSV Rows:", rows);
 
         const validRows = [];
         for (let i = 1; i < rows.length; i++) {
@@ -824,13 +828,13 @@
           }
           validRows.push({ dateRange, days });
         }
+        console.log("Valid Rows:", validRows);
 
         if (validRows.length === 0) {
           tbody.innerHTML = `<tr><td colspan="7" style="padding:20px; color:#cc0000;">No records found in Sheet1.</td></tr>`;
           return;
         }
 
-        // Last non-empty cell find karna
         let lastEntryRow = -1;
         let lastEntryDay = -1;
 
@@ -882,7 +886,6 @@
             const isAutoLockCell = (r === lockRow && d === lockDay) && isEmptyCell;
 
             if (hasAnyStar) {
-              // Market close / star cell: Left 3 red stars, Center 2 red stars, Right 3 red stars
               html += `
                 <td>
                   <div class="cell-container red">
