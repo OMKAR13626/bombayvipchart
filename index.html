@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BIG STAR PANEL CHART</title>
+  <title>BOMBAY SPECIAL CHART</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,23 +12,20 @@
       font-family: Arial, sans-serif;
     }
     body {
-      background-color: #e6f9e6;
+      background-color: #ffe6e6;
     }
     header {
-      background-color: #b3ffb3;
+      background-color: #ffb3b3;
       text-align: center;
       padding: 15px 15px 10px 15px;
-      border-bottom: 1px solid #80ff80;
+      border-bottom: 1px solid #ff8080;
     }
     .domain-title {
-      color: #006600;
-      font-family: 'Impact', Charcoal, sans-serif;
+      color: #cc0000;
       font-weight: bold;
       font-style: italic;
-      font-size: 26px;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+      font-size: 21px;
+      margin-bottom: 10px;
     }
     .nav-bar {
       display: flex;
@@ -43,56 +40,40 @@
       line-height: 1;
     }
     .main-heading {
-      color: #006600;
-      font-family: 'Impact', Charcoal, sans-serif;
+      color: #cc0000;
       font-weight: bold;
       font-style: italic;
-      font-size: 24px;
-      letter-spacing: 0.5px;
+      font-size: 20px;
     }
     .main-heading span {
       color: #000;
       font-style: italic;
     }
-    .green-banner {
-      background-color: #008000;
+    .pink-banner {
+      background-color: #cc0000;
       color: #ffffff;
       text-align: center;
-      padding: 10px;
-      font-family: 'Impact', Charcoal, sans-serif;
+      padding: 8px;
       font-weight: bold;
-      font-size: 22px;
+      font-size: 20px;
       margin: 15px 0;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
     }
-
-    .description-box {
-      background: #ffffff;
-      margin: 10px 15px;
-      padding: 15px 18px;
-      border-radius: 8px;
-      border-left: 5px solid #00b300;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    .description {
+      color: #555555;
+      padding: 10px 20px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: normal;
       text-align: center;
     }
-    .description-title {
-      color: #006600;
-      font-size: 15px;
+    .description b {
+      color: #cc0000;
       font-weight: bold;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-    .description-text {
-      color: #444444;
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-    .description-text b {
-      color: #008000;
     }
 
-    .green-container {
-      background-color: #f2fcf2;
+    .yellow-container {
+      background-color: #fff0f0;
       padding: 15px 5px 40px 5px;
       min-height: 360px;
       display: flex;
@@ -112,8 +93,8 @@
     .btn:active {
       transform: scale(0.97);
     }
-    .btn-green { background-color: #00b300; color: white; }
-    .btn-blue { background-color: #008000; color: #fff; font-weight: bold; padding: 10px 20px; font-size: 15px; }
+    .btn-green { background-color: #00a800; color: white; }
+    .btn-blue { background-color: #cc0000; color: #fff; font-weight: bold; padding: 10px 20px; font-size: 15px; }
 
     .chart-wrapper {
       width: 100%;
@@ -128,7 +109,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     .chart-header {
-      background-color: #008000;
+      background-color: #cc0000;
       color: white;
       text-align: center;
       padding: 8px;
@@ -213,72 +194,47 @@
     }
 
     .remove-lock-heading {
-      color: #006600;
-      font-family: 'Impact', Charcoal, sans-serif;
+      color: #cc0000;
       font-size: 26px;
       font-weight: bold;
       text-align: center;
       margin-bottom: 25px;
-      letter-spacing: 0.5px;
     }
 
-    .charges-container {
+    .charges-container, .payment-info-container, .timer-container {
       width: 100%;
       max-width: 420px;
-      text-align: center;
+      text-align: left;
       padding: 0 10px;
     }
-    .charges-heading {
-      color: #006600;
-      font-family: 'Impact', Charcoal, sans-serif;
-      font-size: 28px;
+    .charges-heading, .payment-info-heading {
+      color: #cc0000;
+      font-size: 24px;
       font-weight: bold;
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      line-height: 1.25;
+      text-align: center;
     }
-    .scanner-charge-banner {
-      background: #ffffff;
-      border: 2px solid #008000;
-      border-radius: 10px;
-      padding: 16px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    .hindi-sub-heading {
+      color: #222222;
+      font-size: 17px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 18px;
     }
-    .charge-text-hi {
+    .scanner-top-label {
       font-size: 18px;
-      color: #111;
-      margin-bottom: 4px;
       font-weight: bold;
-    }
-    .charge-text-en {
-      font-size: 15px;
-      color: #333;
+      color: #cc0000;
       margin-bottom: 8px;
-    }
-    .charge-price {
-      font-size: 32px;
-      font-weight: bold;
-      color: #008000;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-    .activation-note {
-      font-size: 15px;
-      font-weight: bold;
-      color: #006600;
-      line-height: 1.4;
     }
     .qr-box {
       background: #fff;
       padding: 12px;
-      border: 4px solid #008000;
+      border: 4px solid #cc0000;
       border-radius: 8px;
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 6px;
       text-align: center;
     }
     .qr-box img {
@@ -288,20 +244,6 @@
       display: block;
     }
 
-    .payment-info-container {
-      width: 100%;
-      max-width: 420px;
-      text-align: left;
-      padding: 0 10px;
-    }
-    .payment-info-heading {
-      color: #006600;
-      font-family: 'Impact', Charcoal, sans-serif;
-      font-size: 28px;
-      font-weight: bold;
-      margin-bottom: 22px;
-      letter-spacing: 0.5px;
-    }
     .form-group {
       width: 100%;
       margin-bottom: 20px;
@@ -354,109 +296,108 @@
       color: #555;
     }
 
-    /* Separate Subscription Plan Boxes with Tier Logos */
-    .plan-boxes-stack {
+    .sub-card-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin: 14px 0 22px 0;
+      gap: 16px;
+      margin: 15px 0 25px 0;
     }
-    .plan-card {
+    .sub-card-label {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       background: #ffffff;
-      border: 2px solid #b5dfb5;
+      border: 2px solid #e0e0e0;
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 14px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      overflow: hidden;
     }
-    .plan-card:hover {
+    .sub-card-label:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
     }
-    .plan-card.plan-silver {
-      border-left: 6px solid #7f8c8d;
+    .sub-card-label input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #cc0000;
+      margin-right: 12px;
+      cursor: pointer;
     }
-    .plan-card.plan-gold {
-      border-left: 6px solid #d4af37;
-    }
-    .plan-card.plan-diamond {
-      border-left: 6px solid #0099cc;
-    }
-    .plan-card.selected {
-      border-color: #008000;
-      background: #f4fff4;
-      box-shadow: 0 4px 12px rgba(0,128,0,0.16);
-    }
-    .plan-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .plan-logo-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+
+    .plan-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
+      margin-right: 14px;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
-    .logo-silver {
-      background: #eef1f4;
-      border: 2px solid #95a5a6;
-    }
-    .logo-gold {
-      background: #fff9db;
-      border: 2px solid #e6b800;
-    }
-    .logo-diamond {
-      background: #e3f7ff;
-      border: 2px solid #00a8e8;
-    }
+
+    .silver-card { border-color: #bdc3c7; }
+    .silver-card:has(input:checked) { border-color: #7f8c8d; background: #f8f9fa; }
+    .icon-silver { background: linear-gradient(135deg, #e0e0e0, #95a5a6); color: #fff; }
+
+    .gold-card { border-color: #f1c40f; }
+    .gold-card:has(input:checked) { border-color: #d4ac0d; background: #fffdf0; }
+    .icon-gold { background: linear-gradient(135deg, #f39c12, #f1c40f); color: #fff; }
+
+    .diamond-card { border-color: #3498db; }
+    .diamond-card:has(input:checked) { border-color: #2980b9; background: #f0f8ff; }
+    .icon-diamond { background: linear-gradient(135deg, #00c6ff, #0072ff); color: #fff; }
+
     .plan-details {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      flex-grow: 1;
     }
-    .plan-name {
-      font-size: 18px;
+    .plan-title {
+      font-size: 16px;
       font-weight: bold;
-      color: #111;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .plan-duration {
-      font-size: 14px;
-      color: #444;
-      font-weight: bold;
+      font-size: 12.5px;
+      color: #555555;
+      margin-top: 3px;
+      line-height: 1.35;
     }
     .plan-price {
       font-size: 17px;
       font-weight: bold;
-      color: #008000;
-      margin-top: 2px;
+      color: #cc0000;
+      margin-left: 10px;
+      text-align: right;
     }
-    .plan-radio {
-      width: 20px;
-      height: 20px;
-      accent-color: #008000;
-      cursor: pointer;
-      flex-shrink: 0;
+    .popular-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #cc0000;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-bottom-left-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .timer-container {
-      width: 100%;
-      max-width: 420px;
       text-align: center;
-      padding: 10px;
     }
     .timer-instruction {
       font-size: 19px;
-      color: #006600;
+      color: #cc0000;
       font-weight: bold;
       line-height: 1.4;
       margin-bottom: 25px;
@@ -476,21 +417,21 @@
     }
 
     footer {
-      background-color: #b3ffb3;
+      background-color: #ffb3b3;
       text-align: center;
       padding: 25px 15px;
       margin-top: 14px;
-      border-top: 1px solid #80ff80;
+      border-top: 1px solid #ff8080;
     }
     .footer-text {
-      color: #006600;
+      color: #cc0000;
       font-style: italic;
       font-weight: bold;
       font-size: 15px;
       line-height: 2.0;
     }
     .footer-contact {
-      color: #006600;
+      color: #cc0000;
       font-style: italic;
       font-weight: normal;
       font-size: 15px;
@@ -506,29 +447,26 @@
 
   <!-- Header -->
   <header>
-    <div class="domain-title">BIGSTARPANELCHART.COM</div>
+    <div class="domain-title">BOMBAYSPECIALCHART.COM</div>
     <div class="nav-bar">
       <div class="hamburger" onclick="navigateTo('page-chart')">☰</div>
-      <div class="main-heading">BIG STAR <span>VIP CHART</span></div>
+      <div class="main-heading">BOMBAY SPECIAL <span>CHART</span></div>
     </div>
   </header>
 
   <!-- PAGE 1: Main Chart View -->
   <div id="page-chart" class="page active">
-    <div class="green-banner">BIG STAR PANEL CHART</div>
+    <div class="pink-banner">BOMBAY SPECIAL VIP CHART</div>
 
-    <div class="description-box">
-      <div class="description-title">🌟 Welcome to Big Star Panel Chart</div>
-      <div class="description-text">
-        Experience the most accurate and fastest live tracking records with our <b>BIG STAR PANEL CHART</b>. Designed for enthusiasts seeking seamless navigation, real-time updates, and highly reliable historical data analysis all in one place.
-      </div>
+    <div class="description">
+      People get more from Game with a <b>BOMBAY SPECIAL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>BOMBAY SPECIAL VIP CHART</b>.
     </div>
 
-    <div class="green-container">
+    <div class="yellow-container">
       <button class="btn btn-blue" onclick="scrollToBottom()">⬇ Go to Bottom</button>
 
       <div class="chart-wrapper">
-        <div class="chart-header">BIG STAR VIP RECORD</div>
+        <div class="chart-header">BOMBAY SPECIAL RECORD</div>
         <table id="panel-table">
           <colgroup>
             <col class="col-date">
@@ -552,7 +490,7 @@
           </thead>
           <tbody id="chart-body">
             <tr>
-              <td colspan="7" style="padding: 25px; font-weight: bold; color: #006600;">
+              <td colspan="7" style="padding: 25px; font-weight: bold; color: #cc0000;">
                 Loading Chart Data from Sheet...
               </td>
             </tr>
@@ -567,7 +505,7 @@
 
   <!-- PAGE 2: Remove Lock Form -->
   <div id="page-remove-lock" class="page">
-    <div class="green-container">
+    <div class="yellow-container">
       <div class="remove-lock-heading">Remove Lock To Access Panel 🔑</div>
 
       <form id="remove-lock-form" onsubmit="submitRemoveLock(event)" style="width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center;">
@@ -587,23 +525,15 @@
     </div>
   </div>
 
-  <!-- PAGE 3: Scanner Above Charge & QR Code -->
+  <!-- PAGE 3: ONE TIME ACTIVATION CHARGE & QR Code -->
   <div id="page-charges" class="page">
-    <div class="green-container">
+    <div class="yellow-container">
       <div class="charges-container">
-        <div class="charges-heading">Scan &amp; Pay 🔑</div>
+        <div class="charges-heading">ONE TIME ACTIVATION CHARGE 🔑</div>
+        <div class="hindi-sub-heading">पंजीकरण शुल्क</div>
 
-        <div class="scanner-charge-banner">
-          <div class="charge-text-hi">3 दिन के लिए</div>
-          <div class="charge-text-en">(For 3 Days)</div>
-          <div class="charge-price">₹ 999 /-</div>
-          <div class="activation-note">
-            One Time Activation Charge<br>
-            वन टाइम एक्टिवेशन चार्ज
-          </div>
-        </div>
-
-        <div style="text-align: center; margin-top: 12px;">
+        <div style="text-align: center; margin-top: 15px;">
+          <div class="scanner-top-label">3 din ke liye kholne ka charge-799 rs</div>
           <div class="qr-box">
             <img src="paytm-png.jpeg" alt="Payment QR Code">
           </div>
@@ -618,13 +548,13 @@
     </div>
   </div>
 
-  <!-- PAGE 4: Payment Info Form -->
+  <!-- PAGE 4: Payment Info Form (UTR + Screenshot + Amount) -->
   <div id="page-payment-info" class="page">
-    <div class="green-container">
+    <div class="yellow-container">
       <div class="payment-info-container">
         <div class="payment-info-heading">Payment Info.</div>
 
-        <form id="payment-info-form" onsubmit="submitPaymentInfo(event)">
+        <form id="payment-info-form" onsubmit="submitActivationPayment(event)">
           <div class="form-group">
             <label for="utrNumber">UTR Number (यूपीआई यूटीआर नंबर)*</label>
             <input type="text" id="utrNumber" name="utrNumber" placeholder="12-digit UTR / Ref number" inputmode="numeric" pattern="[A-Za-z0-9]{6,22}" title="Valid UTR number daalein" required>
@@ -634,14 +564,14 @@
             <label>Upload Payment Screenshot*</label>
             <div class="file-upload-box">
               <label for="paymentSlip" class="choose-file-btn">Choose File</label>
-              <input type="file" id="paymentSlip" accept="image/*" onchange="updateFileName(this)" required>
+              <input type="file" id="paymentSlip" accept="image/*" onchange="updateFileName(this, 'file-chosen-label')" required>
               <span class="file-chosen-text" id="file-chosen-label">No file chosen</span>
             </div>
           </div>
 
           <div class="form-group">
             <label>Amount (रकम)*</label>
-            <input type="text" placeholder="999" required>
+            <input type="text" placeholder="XXXX" required>
           </div>
 
           <div style="text-align: center; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
@@ -653,97 +583,132 @@
     </div>
   </div>
 
-  <!-- PAGE 5: First 2-Minute Timer Page (Leads to 3 Subscription Options) -->
-  <div id="page-timer" class="page">
-    <div class="green-container">
+  <!-- PAGE 5: 2-Minute Timer Page 1 -->
+  <div id="page-timer-1" class="page">
+    <div class="yellow-container">
       <div class="timer-container">
         <div class="timer-instruction">After Verification is Complete Click On Submit Button</div>
         <div class="timer-title">Please wait for verification</div>
-        <div class="timer-clock" id="countdown-clock">02:00</div>
+        <div class="timer-clock" id="countdown-clock-1">02:00</div>
 
-        <button type="button" class="btn btn-green" onclick="finishFirstTimer()">Submit</button>
+        <button type="button" class="btn btn-green" onclick="goToSubscriptionPlans()">Submit</button>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 6: 3 Separate Subscription Boxes with Logos (Silver, Gold, Diamond) -->
-  <div id="page-subscriptions" class="page">
-    <div class="green-container">
+  <!-- PAGE 6: 3 SUBSCRIPTION OPTIONS (HINDI + ENGLISH) -->
+  <div id="page-sub-plans" class="page">
+    <div class="yellow-container">
       <div class="payment-info-container">
-        <div class="payment-info-heading" style="text-align: center;">Subscription Plans / सब्सक्रिप्शन प्लान</div>
+        <div class="payment-info-heading">VIP Subscription Plans</div>
+        <div class="hindi-sub-heading">वीआईपी सब्सक्रिप्शन प्लान चुनें</div>
 
-        <form id="subscription-form" onsubmit="submitSubscriptionPlan(event)">
-          <div class="plan-boxes-stack">
-            <!-- Silver Box -->
-            <label class="plan-card plan-silver" onclick="selectPlanCard(this)">
-              <span class="plan-left">
-                <span class="plan-logo-badge logo-silver" aria-hidden="true">🥈</span>
-                <span class="plan-details">
-                  <span class="plan-name">Silver / सिल्वर</span>
-                  <span class="plan-duration">1 Day / 1 दिन के लिए</span>
-                  <span class="plan-price">₹ 1,499 /-</span>
-                </span>
-              </span>
-              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Silver - 1 Day - 1499" required>
+        <form onsubmit="selectSubscriptionPlan(event)">
+          <div class="sub-card-stack">
+
+            <!-- 1. SILVER PLAN -->
+            <label class="sub-card-label silver-card">
+              <input type="radio" name="subPlan" value="Silver VIP (सिल्वर वीआईपी) - ₹ 1,299 /-" required>
+              <div class="plan-icon-box icon-silver">🥈</div>
+              <div class="plan-details">
+                <div class="plan-title">Silver VIP · सिल्वर वीआईपी</div>
+                <div class="plan-duration">1 din ke liye (1 दिन के लिए) · Access for 1 Day</div>
+              </div>
+              <div class="plan-price">₹ 1,299</div>
             </label>
 
-            <!-- Gold Box -->
-            <label class="plan-card plan-gold" onclick="selectPlanCard(this)">
-              <span class="plan-left">
-                <span class="plan-logo-badge logo-gold" aria-hidden="true">🥇</span>
-                <span class="plan-details">
-                  <span class="plan-name">Gold / गोल्ड</span>
-                  <span class="plan-duration">10 Days / 10 दिन के लिए</span>
-                  <span class="plan-price">₹ 2,299 /-</span>
-                </span>
-              </span>
-              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Gold - 10 Days - 2299">
+            <!-- 2. GOLD PLAN -->
+            <label class="sub-card-label gold-card">
+              <input type="radio" name="subPlan" value="Gold VIP (गोल्ड वीआईपी) - ₹ 1,899 /-">
+              <div class="plan-icon-box icon-gold">🥇</div>
+              <div class="plan-details">
+                <div class="plan-title">Gold VIP · गोल्ड वीआईपी</div>
+                <div class="plan-duration">7 din ke liye (7 दिन के लिए) · Access for 7 Days</div>
+              </div>
+              <div class="plan-price">₹ 1,899</div>
             </label>
 
-            <!-- Diamond Box -->
-            <label class="plan-card plan-diamond" onclick="selectPlanCard(this)">
-              <span class="plan-left">
-                <span class="plan-logo-badge logo-diamond" aria-hidden="true">💎</span>
-                <span class="plan-details">
-                  <span class="plan-name">Diamond / डायमंड</span>
-                  <span class="plan-duration">30 Days / 30 दिन के लिए</span>
-                  <span class="plan-price">₹ 3,499 /-</span>
-                </span>
-              </span>
-              <input type="radio" class="plan-radio" name="subscriptionPlan" value="Diamond - 30 Days - 3499">
+            <!-- 3. DIAMOND PLAN -->
+            <label class="sub-card-label diamond-card">
+              <span class="popular-badge">BEST VALUE · सबसे बेहतर</span>
+              <input type="radio" name="subPlan" value="Diamond VIP (डायमंड वीआईपी) - ₹ 2,499 /-">
+              <div class="plan-icon-box icon-diamond">💎</div>
+              <div class="plan-details">
+                <div class="plan-title">Diamond VIP · डायमंड वीआईपी</div>
+                <div class="plan-duration">30 din ke liye (30 दिन के लिए) · Access for 30 Days</div>
+              </div>
+              <div class="plan-price">₹ 2,499</div>
             </label>
+
           </div>
 
           <div style="text-align: center;">
-            <button type="submit" class="btn btn-green">Submit</button>
+            <button type="submit" class="btn btn-green" style="width: 100%;">Continue to Payment (भुगतान जारी रखें) ➔</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 7: Second 2-Minute Timer Page (Leads to Thanks) -->
-  <div id="page-timer-final" class="page">
-    <div class="green-container">
-      <div class="timer-container">
-        <div class="timer-instruction">After Verification is Complete Click On Submit Button</div>
-        <div class="timer-title">Please wait for verification</div>
-        <div class="timer-clock" id="countdown-clock-final">02:00</div>
+  <!-- PAGE 7: Plan Payment -->
+  <div id="page-plan-payment" class="page">
+    <div class="yellow-container">
+      <div class="payment-info-container">
+        <div class="payment-info-heading" id="selected-plan-title">Plan Payment</div>
 
-        <button type="button" class="btn btn-green" onclick="finishFinalTimer()">Submit</button>
+        <div style="text-align: center; margin-bottom: 20px;">
+          <div class="scanner-top-label">Scan QR Code &amp; Pay</div>
+          <div class="qr-box">
+            <img src="paytm-png.jpeg" alt="Plan Payment QR Code">
+          </div>
+        </div>
+
+        <form onsubmit="submitPlanPayment(event)">
+          <div class="form-group">
+            <label for="planUtrNumber">UTR Number (यूपीआई यूटीआर नंबर)*</label>
+            <input type="text" id="planUtrNumber" name="planUtrNumber" placeholder="12-digit UTR / Ref number" inputmode="numeric" pattern="[A-Za-z0-9]{6,22}" title="Valid UTR number daalein" required>
+          </div>
+
+          <div class="form-group">
+            <label>Upload Payment Screenshot*</label>
+            <div class="file-upload-box">
+              <label for="planPaymentSlip" class="choose-file-btn">Choose File</label>
+              <input type="file" id="planPaymentSlip" accept="image/*" onchange="updateFileName(this, 'plan-file-chosen-label')" required>
+              <span class="file-chosen-text" id="plan-file-chosen-label">No file chosen</span>
+            </div>
+          </div>
+
+          <div style="text-align: center; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-green">Submit</button>
+            <button type="button" class="btn btn-blue" onclick="navigateTo('page-sub-plans')" style="margin-top: 10px;">⬅ Back</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 8: Thanks Page -->
-  <div id="page-thanks" class="page">
-    <div class="green-container" style="text-align: center; padding-top: 40px;">
+  <!-- PAGE 8: 2-Minute Timer Page 2 -->
+  <div id="page-timer-2" class="page">
+    <div class="yellow-container">
+      <div class="timer-container">
+        <div class="timer-instruction">After Verification is Complete Click On Submit Button</div>
+        <div class="timer-title">Please wait for verification</div>
+        <div class="timer-clock" id="countdown-clock-2">02:00</div>
+
+        <button type="button" class="btn btn-green" onclick="finishTimerSubmission()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 9: Thanks / Final Completion Message -->
+  <div id="page-success" class="page">
+    <div class="yellow-container" style="text-align: center; padding-top: 40px;">
       <div style="background: #fff; padding: 30px 20px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; margin: 0 auto;">
-        <div style="font-size: 50px; color: #00b300; margin-bottom: 15px;">✔</div>
-        <div style="font-size: 26px; font-weight: bold; color: #006600; margin-bottom: 12px;">
-          Thanks
+        <div style="font-size: 50px; color: #00a800; margin-bottom: 15px;">✔</div>
+        <div style="font-size: 24px; font-weight: bold; color: #cc0000; margin-bottom: 10px;">
+          Thanks!
         </div>
-        <div style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 25px;">
+        <div style="font-size: 16px; font-weight: bold; color: #cc0000; line-height: 1.6; margin-bottom: 25px;">
           Thank you, apka payment safal raha. Admin dwara check karne ke baad lock remove kar diya jayega.
         </div>
         <button class="btn btn-green" onclick="navigateTo('page-chart')" style="padding: 10px 25px; font-size: 15px;">Return to Chart</button>
@@ -754,13 +719,13 @@
   <!-- Footer -->
   <footer>
     <div class="footer-text">
-      BIGSTARPANELCHART.COM<br>
+      BOMBAYSPECIALVIPCHART.COM<br>
       ALL RIGHTS RESERVED<br>
       (2023-2026)
     </div>
     <div class="footer-contact">
       Contact Admin<br>
-      admin@bigstarpanelchart.com
+      admin@bombayspecialvipchart.com
     </div>
   </footer>
 
@@ -768,13 +733,6 @@
     const SHEET_ID = "1z7pEP9CAcp5xozZR_hPVzsEBEYrzQ8gbYusHpfWYBxQ";
     const SHEET_NAME = "Sheet1";
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
-
-    function selectPlanCard(clickedCard) {
-      document.querySelectorAll(".plan-card").forEach(card => card.classList.remove("selected"));
-      clickedCard.classList.add("selected");
-      const radio = clickedCard.querySelector('input[type="radio"]');
-      if (radio) radio.checked = true;
-    }
 
     function isRedJodi(jodi) {
       const clean = jodi.trim();
@@ -784,26 +742,28 @@
       return d1 === d2 || Math.abs(d1 - d2) === 5;
     }
 
+    function hasStar(val) {
+      return (val || "").includes("*");
+    }
+
+    // Left/Right Pana ke liye: agar star hai to 3 red star vertical (*<br>*<br>*)
     function formatVerticalPana(pana) {
       const clean = (pana || "").trim();
       if (!clean) return "";
-      return clean.split("").map(char => {
-        if (char === "*") {
-          return `<span class="red-star">*</span>`;
-        }
-        return char;
-      }).join("<br>");
+      if (hasStar(clean)) {
+        return `<span class="red-star">*</span><br><span class="red-star">*</span><br><span class="red-star">*</span>`;
+      }
+      return clean.split("").join("<br>");
     }
 
+    // Center Jodi ke liye: agar star hai to 2 red star side-by-side (**)
     function formatJodi(jodi) {
       const clean = (jodi || "").trim();
       if (!clean) return "";
-      return clean.split("").map(char => {
-        if (char === "*") {
-          return `<span class="red-star">*</span>`;
-        }
-        return char;
-      }).join("");
+      if (hasStar(clean)) {
+        return `<span class="red-star">**</span>`;
+      }
+      return clean;
     }
 
     function parseCSV(text) {
@@ -872,20 +832,16 @@
           return;
         }
 
-        let lastFilledRow = -1;
-        let lastFilledDay = -1;
+        // Last entry (number ya close-market star) find karna
+        let lastEntryRow = -1;
+        let lastEntryDay = -1;
 
         for (let r = 0; r < validRows.length; r++) {
           for (let d = 0; d < 6; d++) {
             const cell = validRows[r].days[d];
-            const hasRealNumber =
-              (cell.leftPana && !cell.leftPana.includes("*")) ||
-              (cell.jodi && !cell.jodi.includes("*")) ||
-              (cell.rightPana && !cell.rightPana.includes("*"));
-
-            if (hasRealNumber) {
-              lastFilledRow = r;
-              lastFilledDay = d;
+            if (cell.leftPana || cell.jodi || cell.rightPana) {
+              lastEntryRow = r;
+              lastEntryDay = d;
             }
           }
         }
@@ -893,12 +849,12 @@
         let lockRow = -1;
         let lockDay = -1;
 
-        if (lastFilledRow !== -1) {
-          if (lastFilledDay < 5) {
-            lockRow = lastFilledRow;
-            lockDay = lastFilledDay + 1;
+        if (lastEntryRow !== -1) {
+          if (lastEntryDay < 5) {
+            lockRow = lastEntryRow;
+            lockDay = lastEntryDay + 1;
           } else {
-            lockRow = lastFilledRow + 1;
+            lockRow = lastEntryRow + 1;
             lockDay = 0;
           }
         } else {
@@ -924,6 +880,7 @@
           for (let d = 0; d < 6; d++) {
             const cell = rowObj.days[d];
             const isAutoLockCell = (r === lockRow && d === lockDay);
+            const hasAnyStar = hasStar(cell.leftPana) || hasStar(cell.jodi) || hasStar(cell.rightPana);
 
             if (isAutoLockCell) {
               html += `
@@ -933,6 +890,17 @@
               `;
             } else if (!cell.leftPana && !cell.jodi && !cell.rightPana) {
               html += `<td>-</td>`;
+            } else if (hasAnyStar) {
+              // Market close / star entry: Left 3 red stars, Center 2 red stars, Right 3 red stars
+              html += `
+                <td>
+                  <div class="cell-container red">
+                    <div class="pana-left"><span class="red-star">*</span><br><span class="red-star">*</span><br><span class="red-star">*</span></div>
+                    <div class="jodi-center"><span class="red-star">**</span></div>
+                    <div class="pana-right"><span class="red-star">*</span><br><span class="red-star">*</span><br><span class="red-star">*</span></div>
+                  </div>
+                </td>
+              `;
             } else {
               const colorClass = isRedJodi(cell.jodi) ? "red" : "blk";
               html += `
@@ -963,8 +931,8 @@
       }
     }
 
-    function updateFileName(input) {
-      const label = document.getElementById("file-chosen-label");
+    function updateFileName(input, labelId) {
+      const label = document.getElementById(labelId);
       if (input.files && input.files.length > 0) {
         label.textContent = input.files[0].name;
       } else {
@@ -1004,63 +972,62 @@
       navigateTo('page-charges');
     }
 
-    let firstTimerInterval = null;
-    let finalTimerInterval = null;
+    let countdownInterval = null;
 
-    function startTwoMinuteTimer(clockElementId, onCompleteCallback, isFirstTimer) {
+    function startCountdown(clockId, onComplete) {
       let totalSeconds = 120;
-      const clockDisplay = document.getElementById(clockElementId);
+      const clockDisplay = document.getElementById(clockId);
       clockDisplay.textContent = "02:00";
 
-      if (isFirstTimer && firstTimerInterval) clearInterval(firstTimerInterval);
-      if (!isFirstTimer && finalTimerInterval) clearInterval(finalTimerInterval);
+      if (countdownInterval) clearInterval(countdownInterval);
 
-      const intervalId = setInterval(() => {
+      countdownInterval = setInterval(() => {
         totalSeconds--;
         const mins = Math.floor(totalSeconds / 60);
         const secs = totalSeconds % 60;
         clockDisplay.textContent = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
 
         if (totalSeconds <= 0) {
-          clearInterval(intervalId);
-          onCompleteCallback();
+          clearInterval(countdownInterval);
+          onComplete();
         }
       }, 1000);
-
-      if (isFirstTimer) {
-        firstTimerInterval = intervalId;
-      } else {
-        finalTimerInterval = intervalId;
-      }
     }
 
-    function submitPaymentInfo(e) {
+    function goToSubscriptionPlans() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      navigateTo('page-sub-plans');
+    }
+
+    function submitActivationPayment(e) {
       e.preventDefault();
       const utrValue = document.getElementById("utrNumber").value.trim();
       if (!utrValue) return;
 
-      navigateTo('page-timer');
-      startTwoMinuteTimer('countdown-clock', () => {
-        navigateTo('page-subscriptions');
-      }, true);
+      navigateTo('page-timer-1');
+      startCountdown("countdown-clock-1", goToSubscriptionPlans);
     }
 
-    function finishFirstTimer() {
-      if (firstTimerInterval) clearInterval(firstTimerInterval);
-      navigateTo('page-subscriptions');
-    }
-
-    function submitSubscriptionPlan(e) {
+    function selectSubscriptionPlan(e) {
       e.preventDefault();
-      navigateTo('page-timer-final');
-      startTwoMinuteTimer('countdown-clock-final', () => {
-        navigateTo('page-thanks');
-      }, false);
+      const chosen = document.querySelector('input[name="subPlan"]:checked');
+      if (!chosen) return;
+      document.getElementById("selected-plan-title").textContent = chosen.value;
+      navigateTo('page-plan-payment');
     }
 
-    function finishFinalTimer() {
-      if (finalTimerInterval) clearInterval(finalTimerInterval);
-      navigateTo('page-thanks');
+    function submitPlanPayment(e) {
+      e.preventDefault();
+      const planUtr = document.getElementById("planUtrNumber").value.trim();
+      if (!planUtr) return;
+
+      navigateTo('page-timer-2');
+      startCountdown("countdown-clock-2", finishTimerSubmission);
+    }
+
+    function finishTimerSubmission() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      navigateTo('page-success');
     }
 
     window.addEventListener("DOMContentLoaded", () => {
