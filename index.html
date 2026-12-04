@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BOMBAY SPECIAL CHART</title>
+  <title>BOMBAY SPECIAL VIP CHART</title>
   <style>
     * {
       box-sizing: border-box;
@@ -447,26 +447,26 @@
 
   <!-- Header -->
   <header>
-    <div class="domain-title">BOMBAYSPECIALCHART.COM</div>
+    <div class="domain-title">BOMBAYSPECIALVIPCHART.COM</div>
     <div class="nav-bar">
       <div class="hamburger" onclick="navigateTo('page-chart')">☰</div>
-      <div class="main-heading">BOMBAY SPECIAL <span>CHART</span></div>
+      <div class="main-heading">BOMBAY SPECIAL <span>VIP CHART</span></div>
     </div>
   </header>
 
   <!-- PAGE 1: Main Chart View -->
   <div id="page-chart" class="page active">
-    <div class="pink-banner">BOMBAY SPECIAL CHART</div>
+    <div class="pink-banner">BOMBAY SPECIAL VIP CHART</div>
 
     <div class="description">
-      People get more from Game with a <b>BOMBAY SPECIAL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>BOMBAY SPECIAL VIP CHART</b>.
+      People get more from Game with a <b>BOMBAY SPECIAL VIP CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>BOMBAY SPECIAL VIP CHART</b>.
     </div>
 
     <div class="yellow-container">
       <button class="btn btn-blue" onclick="scrollToBottom()">⬇ Go to Bottom</button>
 
       <div class="chart-wrapper">
-        <div class="chart-header">BOMBAY SPECIAL RECORD</div>
+        <div class="chart-header">BOMBAY SPECIAL VIP RECORD</div>
         <table id="panel-table">
           <colgroup>
             <col class="col-date">
@@ -743,12 +743,11 @@
     }
 
     function hasStar(val) {
-      return (val || "").includes("*");
+      return String(val || "").includes("*");
     }
 
-    // Left/Right Pana ke liye: agar star hai to 3 red star vertical (*<br>*<br>*)
     function formatVerticalPana(pana) {
-      const clean = (pana || "").trim();
+      const clean = String(pana || "").trim();
       if (!clean) return "";
       if (hasStar(clean)) {
         return `<span class="red-star">*</span><br><span class="red-star">*</span><br><span class="red-star">*</span>`;
@@ -756,9 +755,8 @@
       return clean.split("").join("<br>");
     }
 
-    // Center Jodi ke liye: agar star hai to 2 red star side-by-side (**)
     function formatJodi(jodi) {
-      const clean = (jodi || "").trim();
+      const clean = String(jodi || "").trim();
       if (!clean) return "";
       if (hasStar(clean)) {
         return `<span class="red-star">**</span>`;
@@ -811,17 +809,17 @@
 
         const validRows = [];
         for (let i = 1; i < rows.length; i++) {
-          const cols = rows[i];
-          const dateRange = cols[0] ? cols[0].trim() : "";
+          const cols = rows[i] || [];
+          const dateRange = cols[0] ? String(cols[0]).trim() : "";
           if (!dateRange || dateRange.toLowerCase() === "range") continue;
 
           const days = [];
           for (let day = 0; day < 6; day++) {
             const baseIdx = 1 + day * 3;
             days.push({
-              leftPana: (cols[baseIdx] || "").trim(),
-              jodi: (cols[baseIdx + 1] || "").trim(),
-              rightPana: (cols[baseIdx + 2] || "").trim()
+              leftPana: cols[baseIdx] ? String(cols[baseIdx]).trim() : "",
+              jodi: cols[baseIdx + 1] ? String(cols[baseIdx + 1]).trim() : "",
+              rightPana: cols[baseIdx + 2] ? String(cols[baseIdx + 2]).trim() : ""
             });
           }
           validRows.push({ dateRange, days });
@@ -832,7 +830,7 @@
           return;
         }
 
-        // Last entry (number ya close-market star) find karna
+        // Last non-empty cell find karna
         let lastEntryRow = -1;
         let lastEntryDay = -1;
 
@@ -879,19 +877,12 @@
 
           for (let d = 0; d < 6; d++) {
             const cell = rowObj.days[d];
-            const isAutoLockCell = (r === lockRow && d === lockDay);
             const hasAnyStar = hasStar(cell.leftPana) || hasStar(cell.jodi) || hasStar(cell.rightPana);
+            const isEmptyCell = !cell.leftPana && !cell.jodi && !cell.rightPana;
+            const isAutoLockCell = (r === lockRow && d === lockDay) && isEmptyCell;
 
-            if (isAutoLockCell) {
-              html += `
-                <td>
-                  <span class="moving-lock" title="Remove Lock To Access Panel" onclick="navigateTo('page-remove-lock')">🔒</span>
-                </td>
-              `;
-            } else if (!cell.leftPana && !cell.jodi && !cell.rightPana) {
-              html += `<td>-</td>`;
-            } else if (hasAnyStar) {
-              // Market close / star entry: Left 3 red stars, Center 2 red stars, Right 3 red stars
+            if (hasAnyStar) {
+              // Market close / star cell: Left 3 red stars, Center 2 red stars, Right 3 red stars
               html += `
                 <td>
                   <div class="cell-container red">
@@ -901,6 +892,14 @@
                   </div>
                 </td>
               `;
+            } else if (isAutoLockCell) {
+              html += `
+                <td>
+                  <span class="moving-lock" title="Remove Lock To Access Panel" onclick="navigateTo('page-remove-lock')">🔒</span>
+                </td>
+              `;
+            } else if (isEmptyCell) {
+              html += `<td>-</td>`;
             } else {
               const colorClass = isRedJodi(cell.jodi) ? "red" : "blk";
               html += `
